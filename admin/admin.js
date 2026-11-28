@@ -36,13 +36,25 @@ function renderServices() {
   content.devices[activeDevice].services.forEach((service, index) => {
     const row = document.createElement('div');
     row.className = 'editor-row';
-    row.innerHTML = `
-      <label class="field"><span>Название услуги</span><input type="text" data-service-field="name" required></label>
-      <label class="field"><span>Цена от, ₽</span><input type="number" data-service-field="price" min="0" step="10" required></label>
-      <label class="field"><span>Срок ремонта</span><input type="text" data-service-field="duration" required></label>`;
-    row.querySelector('[data-service-field="name"]').value = service.name;
-    row.querySelector('[data-service-field="price"]').value = service.price;
-    row.querySelector('[data-service-field="duration"]').value = service.duration;
+    const createField = (labelText, fieldName, type, value, attributes = {}) => {
+      const label = document.createElement('label');
+      label.className = 'field';
+      const caption = document.createElement('span');
+      caption.textContent = labelText;
+      const input = document.createElement('input');
+      input.type = type;
+      input.dataset.serviceField = fieldName;
+      input.required = true;
+      Object.assign(input, attributes);
+      input.value = value;
+      label.append(caption, input);
+      return label;
+    };
+    row.append(
+      createField('Название услуги', 'name', 'text', service.name),
+      createField('Цена от, ₽', 'price', 'number', service.price, { min: '0', step: '10' }),
+      createField('Срок ремонта', 'duration', 'text', service.duration)
+    );
     row.querySelectorAll('[data-service-field]').forEach((input) => {
       input.addEventListener('input', () => {
         const field = input.dataset.serviceField;
