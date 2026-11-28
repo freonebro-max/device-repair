@@ -13,6 +13,25 @@ const formatPrice = (value) => `${numberFormat.format(Number(value) || 0)} ₽`;
 const cleanPhone = (value) => String(value || '').replace(/[^+\d]/g, '');
 const cleanWhatsapp = (value) => String(value || '').replace(/\D/g, '');
 
+function appendTextElement(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function telegramLink(message) {
+  const username = content.contacts.telegram.replace(/^@/, '').trim();
+  if (username && username !== 'example_service') return `https://t.me/${username}?text=${encodeURIComponent(message)}`;
+  return `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(message)}`;
+}
+
+function whatsappLink(message) {
+  const number = cleanWhatsapp(content.contacts.whatsapp);
+  const recipient = number && number !== '79991234567' ? number : '';
+  return `https://wa.me/${recipient}?text=${encodeURIComponent(message)}`;
+}
+
 function closeMenu() {
   body.classList.remove('menu-open');
   menuButton.setAttribute('aria-expanded', 'false');
@@ -36,10 +55,10 @@ function getService(deviceKey = selectedDevice, serviceKey = selectedService) {
 function renderContacts() {
   const { contacts } = content;
   document.querySelectorAll('[data-telegram-link]').forEach((link) => {
-    link.href = `https://t.me/${contacts.telegram.replace(/^@/, '')}`;
+    link.href = telegramLink('Здравствуйте! Хочу узнать стоимость ремонта техники.');
   });
   document.querySelectorAll('[data-whatsapp-link]').forEach((link) => {
-    link.href = `https://wa.me/${cleanWhatsapp(contacts.whatsapp)}`;
+    link.href = whatsappLink('Здравствуйте! Хочу узнать стоимость ремонта техники.');
   });
   document.querySelectorAll('[data-contact-phone]').forEach((element) => {
     element.textContent = contacts.phone;
@@ -69,10 +88,11 @@ function renderDiagnostics() {
     button.className = `diagnostic-service${service.id === selectedService ? ' is-selected' : ''}`;
     button.dataset.service = service.id;
     button.setAttribute('aria-pressed', String(service.id === selectedService));
-    button.innerHTML = `<span><strong></strong><small></small></span><b></b>`;
-    button.querySelector('strong').textContent = service.name;
-    button.querySelector('small').textContent = service.duration;
-    button.querySelector('b').textContent = `от ${formatPrice(service.price)}`;
+    const serviceContent = document.createElement('span');
+    appendTextElement(serviceContent, 'strong', service.name);
+    appendTextElement(serviceContent, 'small', service.duration);
+    button.append(serviceContent);
+    appendTextElement(button, 'b', `от ${formatPrice(service.price)}`);
     button.addEventListener('click', () => {
       selectedService = service.id;
       renderDiagnostics();
@@ -94,10 +114,13 @@ function renderCatalog() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'catalog-service';
-    button.innerHTML = `<span><strong></strong><small></small></span><b></b><i aria-hidden="true">›</i>`;
-    button.querySelector('strong').textContent = service.name;
-    button.querySelector('small').textContent = service.duration;
-    button.querySelector('b').textContent = `от ${formatPrice(service.price)}`;
+    const serviceContent = document.createElement('span');
+    appendTextElement(serviceContent, 'strong', service.name);
+    appendTextElement(serviceContent, 'small', service.duration);
+    button.append(serviceContent);
+    appendTextElement(button, 'b', `от ${formatPrice(service.price)}`);
+    const arrow = appendTextElement(button, 'i', '›');
+    arrow.setAttribute('aria-hidden', 'true');
     button.addEventListener('click', () => {
       selectedService = service.id;
       renderDiagnostics();
@@ -146,11 +169,17 @@ function updateEstimate() {
   }
   document.querySelector('[data-estimate-duration]').textContent = `Срок: ${service.duration} · Диагностика: 0 ₽`;
   const message = `Здравствуйте! Нужен расчёт ремонта.\nУстройство: ${device.label}\nУслуга: ${service.name}\nПредварительная цена: от ${formatPrice(service.price)}`;
-  document.querySelector('[data-estimate-link]').href = `https://wa.me/${cleanWhatsapp(content.contacts.whatsapp)}?text=${encodeURIComponent(message)}`;
-  document.querySelector('[data-estimate-telegram]').href = `https://t.me/${content.contacts.telegram.replace(/^@/, '')}`;
+  document.querySelector('[data-estimate-link]').href = whatsappLink(message);
+  document.querySelector('[data-estimate-telegram]').href = telegramLink(message);
 }
 
 function openRepairDialog() {
+  if (!content) {
+    const toast = document.querySelector('.toast');
+    toast.textContent = 'Загружаем цены. Попробуйте ещё раз через секунду.';
+    toast.classList.add('is-visible');
+    return;
+  }
   closeMenu();
   repairDevice.value = selectedDevice;
   updateRepairServices();
@@ -227,9 +256,9 @@ async function loadContent() {
   updateRepairServices();
 }
 
-loadContent().catch(() => {
+loadContent().catch((error) => {
   const toast = document.querySelector('.toast');
-  toast.textContent = 'Не удалось загрузить цены. Обновите страницу.';
+  toast.textContent = `Ошибка загрузки цен: ${error.message}`;
   toast.classList.add('is-visible');
 });
 
@@ -470,3 +499,4 @@ function updatePageIndex() {
 window.addEventListener('scroll', updatePageIndex, { passive: true });
 window.addEventListener('resize', updatePageIndex);
 updatePageIndex();
+
