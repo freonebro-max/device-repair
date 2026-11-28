@@ -54,13 +54,6 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-.svg-library {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .shell {
   width: min(calc(100% - 48px), var(--shell));
   margin-inline: auto;
@@ -258,13 +251,6 @@ h2 span {
   animation: product-float 6s ease-in-out infinite;
 }
 
-.hero-product svg,
-.design-product svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
 .hero-meta {
   position: relative;
   z-index: 2;
@@ -375,14 +361,6 @@ h2 span {
   height: 108px;
   background: radial-gradient(circle at 35% 30%, #258fef, #004b9b 70%);
   box-shadow: 0 0 70px rgba(0, 113, 227, .35);
-}
-
-.sound-core i {
-  width: 24px;
-  height: 36px;
-  border: 3px solid #fff;
-  border-radius: 999px;
-  opacity: .9;
 }
 
 .immersion[data-active-mode="awareness"] .sound-ring {
@@ -662,51 +640,6 @@ h2 span {
   font-size: 19px;
   line-height: 1.5;
   letter-spacing: -.02em;
-}
-
-.design-product {
-  width: 120%;
-  margin-left: -7%;
-}
-
-.color-picker {
-  display: flex;
-  gap: 15px;
-  margin-top: 36px;
-}
-
-.color-swatch {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  padding: 4px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.color-swatch::before {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--swatch);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1);
-  content: "";
-}
-
-.color-swatch::after {
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  border-radius: 50%;
-  content: "";
-  transition: border-color .2s ease;
-}
-
-.color-swatch.is-selected::after {
-  border-color: var(--blue);
 }
 
 .color-name {
@@ -1903,31 +1836,11 @@ h2 span {
   }
 }
 
-.dialog-devices {
-  position: relative;
-  height: 190px;
-  overflow: hidden;
-}
-
-.dialog-devices img {
-  position: absolute;
-  display: block;
-  height: auto;
-}
-
 .dialog-macbook {
   right: -3%;
   bottom: 5px;
   width: 87%;
   filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .16));
-}
-
-.dialog-iphone {
-  bottom: -4px;
-  left: 5%;
-  width: 25%;
-  filter: drop-shadow(0 10px 9px rgba(0, 0, 0, .18));
-  transform: rotate(-7deg);
 }
 
 @keyframes macbook-float {
@@ -2066,8 +1979,7 @@ h2 span {
   }
 }
 
-.macbook-model img,
-.dialog-macbook {
+.macbook-model img {
   mix-blend-mode: multiply;
 }
 
@@ -2146,78 +2058,12 @@ h2 span {
   border-radius: 38px;
 }
 
-.device-back-content {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  padding: 18px;
-  text-align: center;
-}
-
-.back-logo {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 13px;
-  color: #2997ff;
-}
-
-.back-brand {
-  font-size: 14px;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: .055em;
-}
-
-.back-brand i {
-  color: #2997ff;
-  font-style: normal;
-}
-
-.back-rating {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  margin: 20px 0 18px;
-}
-
-.back-rating strong {
-  font-size: 52px;
-  line-height: .95;
-  font-weight: 620;
-  letter-spacing: -.055em;
-}
-
-.back-rating span {
-  margin-top: 9px;
-  color: #ffcc00;
-  font-size: 12px;
-  letter-spacing: .14em;
-}
-
-.back-rating small {
-  margin-top: 5px;
-  color: #a1a1a6;
-  font-size: 11px;
-}
-
 .device-back address {
   max-width: 280px;
   color: #d7d7dc;
   font-size: 12px;
   line-height: 1.45;
   font-style: normal;
-}
-
-.back-caption {
-  margin-top: 16px;
-  border: 1px solid #3a3a3c;
-  border-radius: 999px;
-  padding: 6px 10px;
-  color: #86868b;
-  font-size: 9px;
-  letter-spacing: .03em;
 }
 
 .iphone-model .device-back-content {
@@ -2715,31 +2561,6 @@ h2 span {
   text-align: left;
 }
 
-.mac-menubar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 18px;
-  padding: 0 10px;
-  color: #f5f5f7;
-  background: #252527;
-  font-size: 7px;
-}
-
-.mac-menubar strong {
-  margin-right: 3px;
-  color: #7cc8ff;
-  font-size: 7px;
-  letter-spacing: .04em;
-}
-
-.mac-menubar > div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
 .mac-battery,
 .ios-battery {
   position: relative;
@@ -2772,16 +2593,6 @@ h2 span {
   content: "";
 }
 
-.mac-browser {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 29px;
-  padding: 0 11px;
-  border-bottom: 1px solid #d2d2d7;
-  background: #e8e8ed;
-}
-
 .window-controls {
   display: flex;
   gap: 5px;
@@ -2796,236 +2607,6 @@ h2 span {
 
 .window-controls i:nth-child(2) { background: #febc2e; }
 .window-controls i:nth-child(3) { background: #28c840; }
-
-.browser-address {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
-  gap: 5px;
-  height: 18px;
-  border-radius: 6px;
-  color: #515154;
-  background: #fff;
-  font-size: 8px;
-}
-
-.browser-address i {
-  width: 5px;
-  height: 6px;
-  border-radius: 1px;
-  background: #30d158;
-}
-
-.browser-reload {
-  color: #6e6e73;
-  font-size: 13px;
-}
-
-.mac-workspace {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
-
-.mac-sidebar {
-  display: flex;
-  flex-direction: column;
-  width: 27%;
-  padding: 13px 9px;
-  border-right: 1px solid #d2d2d7;
-  background: #ececf0;
-}
-
-.mac-app-title {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 15px;
-}
-
-.mac-app-title svg {
-  width: 18px;
-  height: 18px;
-  color: #0071e3;
-}
-
-.mac-app-title strong {
-  font-size: 8px;
-  letter-spacing: .05em;
-}
-
-.mac-sidebar > span {
-  border-radius: 5px;
-  padding: 7px 6px;
-  color: #6e6e73;
-  font-size: 8px;
-}
-
-.mac-sidebar > span.is-active {
-  color: #0071e3;
-  background: rgba(0, 113, 227, .09);
-}
-
-.mac-sidebar > span b {
-  float: right;
-  font-size: 7px;
-}
-
-.mac-sidebar > small {
-  margin-top: auto;
-  color: #6e6e73;
-  font-size: 7px;
-}
-
-.mac-sidebar > small i,
-.mac-dash-heading > span i,
-.mac-status-line > span i {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 4px;
-  border-radius: 50%;
-  background: #30d158;
-}
-
-.mac-dashboard {
-  flex: 1;
-  min-width: 0;
-  padding: 15px 14px 40px;
-}
-
-.mac-dash-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 13px;
-}
-
-.mac-dash-heading small,
-.mac-rating small,
-.mac-contact small {
-  display: block;
-  color: #86868b;
-  font-size: 6px;
-  letter-spacing: .08em;
-}
-
-.mac-dash-heading strong {
-  display: block;
-  margin-top: 4px;
-  font-size: 16px;
-  letter-spacing: -.04em;
-}
-
-.mac-dash-heading > span {
-  border-radius: 999px;
-  padding: 5px 7px;
-  color: #248a3d;
-  background: rgba(48, 209, 88, .12);
-  font-size: 7px;
-}
-
-.mac-dashboard-grid {
-  display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 9px;
-}
-
-.mac-rating,
-.mac-contact {
-  min-height: 106px;
-  border: 1px solid #e4e4e8;
-  border-radius: 12px;
-  padding: 11px;
-  background: #fff;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .035);
-}
-
-.mac-rating strong {
-  display: block;
-  margin-top: 5px;
-  font-size: 38px;
-  line-height: 1;
-  letter-spacing: -.06em;
-}
-
-.mac-rating span {
-  display: block;
-  margin: 5px 0 3px;
-  color: #ffcc00;
-  font-size: 7px;
-  letter-spacing: .08em;
-}
-
-.mac-contact {
-  position: relative;
-}
-
-.mac-contact address {
-  max-width: 150px;
-  margin-top: 12px;
-  color: #515154;
-  font-size: 10px;
-  line-height: 1.45;
-  font-style: normal;
-}
-
-.mac-contact > span {
-  position: absolute;
-  right: 11px;
-  bottom: 9px;
-  color: #0071e3;
-  font-size: 20px;
-}
-
-.mac-status-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  color: #6e6e73;
-  font-size: 7px;
-}
-
-.mac-status-line b {
-  border-radius: 999px;
-  padding: 6px 9px;
-  color: #fff;
-  background: #0071e3;
-  font-size: 7px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.mac-dock {
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  display: flex;
-  gap: 5px;
-  border: 1px solid rgba(255, 255, 255, .65);
-  border-radius: 10px;
-  padding: 4px 7px;
-  background: rgba(255, 255, 255, .62);
-  backdrop-filter: blur(10px);
-  transform: translateX(-50%);
-}
-
-.mac-dock i {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
-  background: linear-gradient(145deg, #7cc8ff, #0071e3);
-}
-
-.mac-dock i:nth-child(2) { background: linear-gradient(145deg, #d7d7dc, #6e6e73); }
-.mac-dock i:nth-child(3) { background: linear-gradient(145deg, #c8a7ff, #7157c8); }
-.mac-dock i:nth-child(4) { background: linear-gradient(145deg, #7ee2a0, #1f9d55); }
-.mac-dock i:nth-child(5) { background: linear-gradient(145deg, #ffd66e, #e88b00); }
-.mac-dock i:nth-child(6) { background: linear-gradient(145deg, #ff9bb2, #c94565); }
 
 .iphone-model .device-back {
   border: 5px solid #101012;
@@ -3114,118 +2695,6 @@ h2 span {
   color: #86868b;
   font-size: 6px;
   letter-spacing: .04em;
-}
-
-.ios-app-header > span {
-  margin-left: auto;
-  color: #86868b;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.ios-greeting small {
-  color: #86868b;
-  font-size: 8px;
-}
-
-.ios-greeting strong {
-  display: block;
-  margin-top: 3px;
-  font-size: 18px;
-  line-height: 1.12;
-  letter-spacing: -.045em;
-}
-
-.ios-rating-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid rgba(255, 255, 255, .9);
-  border-radius: 16px;
-  padding: 12px;
-  background: rgba(255, 255, 255, .8);
-  box-shadow: 0 5px 18px rgba(0, 0, 0, .045);
-}
-
-.ios-rating-card small {
-  display: block;
-  color: #86868b;
-  font-size: 6px;
-  letter-spacing: .07em;
-}
-
-.ios-rating-card strong {
-  display: block;
-  margin-top: 4px;
-  font-size: 36px;
-  line-height: 1;
-  letter-spacing: -.06em;
-}
-
-.ios-rating-card > div > span {
-  color: #ffcc00;
-  font-size: 8px;
-  letter-spacing: .06em;
-}
-
-.ios-rating-card > b {
-  color: #1d1d1f;
-  font-size: 18px;
-  text-align: right;
-}
-
-.ios-rating-card > b small {
-  margin-top: 3px;
-  font-size: 7px;
-  font-weight: 400;
-}
-
-.ios-address {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border-radius: 14px;
-  padding: 10px 11px;
-  background: rgba(255, 255, 255, .62);
-}
-
-.ios-address > span {
-  color: #0071e3;
-  font-size: 22px;
-}
-
-.ios-address small {
-  display: block;
-  margin-bottom: 3px;
-  color: #86868b;
-  font-size: 6px;
-  letter-spacing: .08em;
-}
-
-.ios-address address {
-  color: #515154;
-  font-size: 9px;
-  line-height: 1.35;
-  font-style: normal;
-}
-
-.ios-primary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  border-radius: 999px;
-  padding: 11px 15px;
-  color: #fff;
-  background: #0071e3;
-  box-shadow: 0 7px 16px rgba(0, 113, 227, .2);
-  font-size: 10px;
-  font-weight: 550;
-}
-
-.ios-primary b {
-  font-size: 16px;
-  font-weight: 400;
 }
 
 .ios-home-indicator {
@@ -3482,15 +2951,6 @@ h2 span {
 .ios-app {
   gap: 9px;
   padding-bottom: 14px;
-}
-
-.ios-greeting > small {
-  display: none;
-}
-
-.ios-greeting strong {
-  margin-top: 0;
-  font-size: 17px;
 }
 
 .ios-rating-card {
@@ -4744,8 +4204,7 @@ h2 span {
 }
 
 .macbook-model img,
-.iphone-model img,
-.dialog-macbook {
+.iphone-model img {
   mix-blend-mode: normal;
 }
 
@@ -4764,5 +4223,30 @@ h2 span {
 
   .device-stage:hover .iphone-model img {
     filter: drop-shadow(0 23px 25px rgba(0, 0, 0, .23));
+  }
+}
+
+@media (max-width: 420px) {
+  .nav {
+    gap: 8px;
+  }
+
+  .service-brand {
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .service-brand svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .nav-buy {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .menu-toggle {
+    width: 24px;
   }
 }
