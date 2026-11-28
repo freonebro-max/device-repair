@@ -7,7 +7,7 @@
   <meta name="description" content="Универсальный шаблон сервисного центра: бесплатная диагностика за 15 минут, ремонт смартфонов, ноутбуков и планшетов с гарантией 1 год.">
   <title>СЕРВИС • РЕМОНТ ТЕХНИКИ — Ремонт. В чистом виде.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=service2">
   <link rel="preload" href="assets/macbook-air-clean.png" as="image">
   <link rel="preload" href="assets/iphone-17-pro-clean.png" as="image">
   <script>document.documentElement.classList.add('js');</script>
@@ -120,7 +120,7 @@
       <div class="shell immersion-content">
         <p class="eyebrow eyebrow-blue reveal">Профессиональная диагностика</p>
         <h2 class="reveal">Точность.<br><span>До микрона.</span></h2>
-        <p class="section-lead reveal">Находим причину неисправности, а не меняем детали наугад.<br> Выберите устройство — покажем популярные работы и цены.</p>
+        <p class="section-lead reveal">Не ремонтируем вслепую. Сначала выясняем, что случилось с устройством,<br>а затем вы получаете понятный план восстановления без навязанных работ.</p>
         <div class="sound-visual reveal" aria-hidden="true">
           <span class="sound-ring ring-one"></span>
           <span class="sound-ring ring-two"></span>
@@ -129,13 +129,23 @@
             <svg viewBox="0 0 48 48"><path d="M30 8a10 10 0 0 0-12 13L7 32a5 5 0 0 0 7 7l12-11a10 10 0 0 0 13-12l-7 7-7-7Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
-        <div class="immersion-switch reveal" role="group" aria-label="Устройство для расчёта">
-          <button class="mode-button is-active" type="button" data-device="smartphones" aria-pressed="true">Смартфоны</button>
-          <button class="mode-button" type="button" data-device="laptops" aria-pressed="false">Ноутбуки</button>
-          <button class="mode-button" type="button" data-device="tablets" aria-pressed="false">Планшеты</button>
+        <div class="diagnostic-services diagnostic-guides reveal" aria-label="Как проходит диагностика">
+          <article class="diagnostic-guide">
+            <span class="diagnostic-guide-number">01</span>
+            <h3>Определяем точную причину за 15 минут</h3>
+            <p>Проверяем устройство на специализированном оборудовании и находим конкретный неисправный узел, а не меняем всё подряд.</p>
+          </article>
+          <article class="diagnostic-guide">
+            <span class="diagnostic-guide-number">02</span>
+            <h3>Фиксируем цену до начала ремонта</h3>
+            <p>Озвучиваем полную стоимость и сроки после диагностики. Приступаем к работе только после вашего согласия.</p>
+          </article>
+          <article class="diagnostic-guide">
+            <span class="diagnostic-guide-number">03</span>
+            <h3>Бережно относимся к вашим данным</h3>
+            <p>Проводим ремонт аккуратно, без лишнего вмешательства в память устройства и личные файлы.</p>
+          </article>
         </div>
-        <div class="diagnostic-services reveal" data-diagnostic-services aria-live="polite"></div>
-        <p class="mode-description" data-diagnostic-summary>Диагностика — бесплатно. Точная смета — до начала ремонта.</p>
       </div>
     </section>
 
@@ -297,6 +307,6 @@
   </dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=audit1"></script>
+  <script src="script.js?v=service2"></script>
 </body>
 </html>

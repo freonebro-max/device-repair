@@ -4250,3 +4250,245 @@ h2 span {
     width: 24px;
   }
 }
+
+@media (max-width: 768px) {
+  .iphone-model {
+    left: 3%;
+    width: clamp(96px, 27vw, 180px);
+    height: clamp(208px, 58.5vw, 390px);
+    aspect-ratio: 9 / 19.5;
+    transform-style: preserve-3d;
+    transition: left .6s cubic-bezier(.2, .72, .18, 1);
+  }
+
+  .iphone-model.is-flipped {
+    left: 7%;
+  }
+
+  .iphone-model .device-flip-inner {
+    height: 100%;
+    aspect-ratio: 9 / 19.5;
+    transform-style: preserve-3d;
+  }
+
+  .iphone-model .device-front,
+  .iphone-model .device-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .iphone-model .device-front {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .iphone-model .device-front img {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+  }
+
+  .iphone-model .device-back {
+    border-radius: clamp(22px, 7vw, 34px);
+  }
+
+  .iphone-screen-ui {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .ios-clean-app {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: clamp(4px, 1.35vw, 8px);
+    padding: clamp(28px, 7.2vw, 44px) clamp(7px, 2vw, 13px) clamp(10px, 2.6vw, 17px);
+  }
+
+  .ios-app-header {
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .ios-app-header > div {
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ios-app-header strong {
+    display: block;
+    font-size: clamp(7px, 2vw, 11px);
+    line-height: 1.2;
+  }
+
+  .ios-app-header small {
+    display: block;
+    margin-top: 2px;
+    font-size: clamp(5px, 1.35vw, 8px);
+    line-height: 1.25;
+  }
+
+  .ios-clean-rating {
+    width: 100%;
+    padding: clamp(6px, 1.8vw, 11px) 5px;
+  }
+
+  .ios-clean-rating small {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .ios-clean-rating strong {
+    margin-top: 4px;
+    font-size: clamp(27px, 8vw, 42px);
+    line-height: 1;
+  }
+
+  .ios-clean-rating span {
+    margin-top: 4px;
+    line-height: 1;
+  }
+
+  .ios-clean-rating b {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(6px, 1.6vw, 9px);
+    line-height: 1.25;
+  }
+
+  .ios-clean-contact {
+    display: block;
+    border-radius: 9px;
+    padding: clamp(5px, 1.4vw, 9px);
+  }
+
+  .ios-clean-contact small {
+    display: block;
+    margin: 0 0 3px;
+    font-size: clamp(5px, 1.35vw, 8px);
+    line-height: 1.25;
+  }
+
+  .ios-clean-contact address,
+  .ios-clean-contact span {
+    display: block;
+    font-size: clamp(6px, 1.7vw, 10px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .device-scene.has-phone-flipped .device-contact-panel {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .device-stage,
+  .device-stage.is-dragging {
+    cursor: default;
+  }
+
+  .device-stage {
+    transform: none !important;
+  }
+
+  .device-stage:hover .macbook-model img,
+  .device-stage:hover .iphone-model img {
+    transform: none;
+  }
+}
+
+.diagnostic-guides {
+  width: min(100%, 1080px);
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.diagnostic-guide {
+  min-width: 0;
+  border: 1px solid #333336;
+  border-radius: 22px;
+  padding: 26px 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .01)), #111113;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .025);
+  text-align: left;
+}
+
+.diagnostic-guide-number {
+  color: #2997ff;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+
+.diagnostic-guide h3 {
+  margin: 18px 0 12px;
+  color: #f5f5f7;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.diagnostic-guide p {
+  margin: 0;
+  color: #a1a1a6;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .diagnostic-guides {
+    max-width: 620px;
+  }
+
+  .diagnostic-guide {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .diagnostic-guides {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .diagnostic-guide {
+    border-radius: 18px;
+    padding: 22px 20px;
+  }
+
+  .diagnostic-guide h3 {
+    margin: 14px 0 10px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ios-clean-app {
+    gap: 3px;
+    padding: 24px 6px 8px;
+  }
+
+  .ios-clean-rating {
+    padding: 5px 4px;
+  }
+
+  .ios-clean-rating strong {
+    margin-top: 2px;
+    font-size: 26px;
+  }
+
+  .ios-clean-rating span,
+  .ios-clean-rating b {
+    margin-top: 3px;
+  }
+
+  .ios-clean-contact {
+    padding: 4px 5px;
+  }
+
+  .ios-clean-contact small {
+    margin-bottom: 2px;
+  }
+}

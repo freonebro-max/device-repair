@@ -77,33 +77,6 @@ function renderDeviceButtons() {
   });
 }
 
-function renderDiagnostics() {
-  const device = content.devices[selectedDevice];
-  const container = document.querySelector('[data-diagnostic-services]');
-  container.replaceChildren();
-
-  device.services.forEach((service) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = `diagnostic-service${service.id === selectedService ? ' is-selected' : ''}`;
-    button.dataset.service = service.id;
-    button.setAttribute('aria-pressed', String(service.id === selectedService));
-    const serviceContent = document.createElement('span');
-    appendTextElement(serviceContent, 'strong', service.name);
-    appendTextElement(serviceContent, 'small', service.duration);
-    button.append(serviceContent);
-    appendTextElement(button, 'b', `от ${formatPrice(service.price)}`);
-    button.addEventListener('click', () => {
-      selectedService = service.id;
-      renderDiagnostics();
-    });
-    container.append(button);
-  });
-
-  const service = getService();
-  document.querySelector('[data-diagnostic-summary]').textContent = `${device.label}: ${service.name.toLowerCase()} — от ${formatPrice(service.price)}. Диагностика — 0 ₽.`;
-}
-
 function renderCatalog() {
   const device = content.devices[selectedDevice];
   document.querySelector('[data-catalog-device]').textContent = device.label;
@@ -123,7 +96,6 @@ function renderCatalog() {
     arrow.setAttribute('aria-hidden', 'true');
     button.addEventListener('click', () => {
       selectedService = service.id;
-      renderDiagnostics();
       openRepairDialog();
     });
     container.append(button);
@@ -135,7 +107,6 @@ function selectDevice(deviceKey) {
   selectedDevice = deviceKey;
   if (!getService(deviceKey, selectedService)) selectedService = 'screen';
   renderDeviceButtons();
-  renderDiagnostics();
   renderCatalog();
 }
 
@@ -192,13 +163,11 @@ repairDevice.addEventListener('change', () => {
   selectedDevice = repairDevice.value;
   selectedService = 'screen';
   renderDeviceButtons();
-  renderDiagnostics();
   renderCatalog();
   updateRepairServices();
 });
 repairService.addEventListener('change', () => {
   selectedService = repairService.value;
-  renderDiagnostics();
   updateEstimate();
 });
 
@@ -251,7 +220,6 @@ async function loadContent() {
   }
   renderContacts();
   renderDeviceButtons();
-  renderDiagnostics();
   renderCatalog();
   updateRepairServices();
 }
@@ -264,8 +232,9 @@ loadContent().catch((error) => {
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const deviceStage = document.querySelector('[data-device-stage]');
+const canHoverDevices = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-if (deviceStage && !prefersReducedMotion) {
+if (deviceStage && canHoverDevices && !prefersReducedMotion) {
   const target = { rx: 0, ry: 0, x: 0, y: 0 };
   const current = { rx: 0, ry: 0, x: 0, y: 0 };
   let animationFrame = null;
@@ -383,7 +352,7 @@ if (counterElement && counterOrbit) {
 
 const deviceOrder = ['smartphones', 'laptops', 'tablets'];
 
-document.querySelectorAll('.immersion-switch, .device-picker').forEach((group) => {
+document.querySelectorAll('.device-picker').forEach((group) => {
   let swipeStart = null;
   let swipeHandled = false;
   group.style.touchAction = 'pan-y';
@@ -417,11 +386,12 @@ document.querySelectorAll('.immersion-switch, .device-picker').forEach((group) =
   }, true);
 });
 
-const canHoverDevices = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const flipDevices = [...document.querySelectorAll('[data-flip]')];
 let activeDeviceFlip = null;
 let flipEnterTimer;
 let flipLeaveTimer;
+const sceneHint = document.querySelector('.scene-hint');
+if (sceneHint && !canHoverDevices) sceneHint.textContent = 'Нажмите для переворота';
 
 function setDeviceFlip(nextFlip) {
   activeDeviceFlip = nextFlip;
@@ -431,7 +401,9 @@ function setDeviceFlip(nextFlip) {
     flip.setAttribute('aria-pressed', String(isActive));
   });
   deviceStage?.classList.toggle('has-flipped', Boolean(nextFlip));
-  document.querySelector('.device-scene')?.classList.toggle('has-flipped', Boolean(nextFlip));
+  const deviceScene = document.querySelector('.device-scene');
+  deviceScene?.classList.toggle('has-flipped', Boolean(nextFlip));
+  deviceScene?.classList.toggle('has-phone-flipped', Boolean(nextFlip?.classList.contains('iphone-model')));
   document.querySelector('[data-device-contact-panel]')?.setAttribute('aria-hidden', String(!nextFlip));
 }
 
@@ -439,14 +411,14 @@ flipDevices.forEach((flip) => {
   let touchStart = null;
 
   flip.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (!canHoverDevices || event.pointerType !== 'mouse') return;
     clearTimeout(flipLeaveTimer);
     clearTimeout(flipEnterTimer);
     flipEnterTimer = setTimeout(() => setDeviceFlip(flip), 90);
   });
 
   flip.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse') return;
+    if (!canHoverDevices || event.pointerType !== 'mouse') return;
     clearTimeout(flipEnterTimer);
     flipLeaveTimer = setTimeout(() => {
       if (activeDeviceFlip === flip) setDeviceFlip(null);
